@@ -11,7 +11,7 @@ _SHA = re.compile(r"^[0-9a-f]{40}$")
 
 
 def _is_unpinned(uses: str) -> bool:
-    if uses.startswith("./") or uses.startswith("docker://"):
+    if uses.startswith(("./", "docker://")):
         return False  # acción local o imagen docker (se trata en otra regla)
     if "@" not in uses:
         return True

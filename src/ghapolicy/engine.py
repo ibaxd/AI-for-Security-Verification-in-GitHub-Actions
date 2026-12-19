@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from ruamel.yaml.error import YAMLError
+
 from ghapolicy.models import Finding
 from ghapolicy.parser import load_workflow
 from ghapolicy.rules import all_rules
@@ -18,7 +20,7 @@ def scan(path: str | Path, enabled: set[str] | None = None) -> list[Finding]:
     for f in discover(path):
         try:
             wf = load_workflow(f)
-        except Exception as exc:  # YAML inválido
+        except (YAMLError, OSError, UnicodeDecodeError) as exc:
             print(f"[warn] no se pudo parsear {f}: {exc}")
             continue
         for rule in rules:

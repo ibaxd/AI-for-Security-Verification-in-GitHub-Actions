@@ -8,7 +8,7 @@ from ruamel.yaml import YAML
 def _line_of_key(node, key, default: int = 1) -> int:
     try:
         return node.lc.key(key)[0] + 1
-    except Exception:
+    except (AttributeError, KeyError, IndexError, TypeError):
         return default
 
 
