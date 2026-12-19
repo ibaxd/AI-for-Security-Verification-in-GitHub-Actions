@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghapolicy"
+version = "0.1.0"
+description = "Herramienta híbrida (reglas + IA) para verificar políticas de seguridad en GitHub Actions"
+requires-python = ">=3.10"
+dependencies = ["ruamel.yaml>=0.18"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+ghapolicy = "ghapolicy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

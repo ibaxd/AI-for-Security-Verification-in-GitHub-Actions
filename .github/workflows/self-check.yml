@@ -1,0 +1,18 @@
+name: self-check
+on: [push, pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4   # TODO: fijar a SHA
+      - uses: actions/setup-python@v5   # TODO: fijar a SHA
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: ghapolicy scan .github/workflows --format sarif -o self.sarif
+      - uses: github/codeql-action/upload-sarif@v3   # TODO: fijar a SHA
+        with:
+          sarif_file: self.sarif
