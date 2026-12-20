@@ -1,4 +1,3 @@
-"""Parser de workflows que conserva los números de línea (1-based)."""
 from dataclasses import dataclass, field
 from pathlib import Path
 

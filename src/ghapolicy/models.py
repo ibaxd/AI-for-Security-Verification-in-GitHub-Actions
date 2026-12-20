@@ -1,4 +1,3 @@
-"""Contrato de datos compartido por reglas, reporters, baselines e IA."""
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -19,7 +18,7 @@ class Location:
 
 @dataclass
 class Finding:
-    rule_id: str                 # p. ej. "GHA001"
+    rule_id: str                 # p. ex. "GHA001"
     title: str
     message: str
     severity: Severity

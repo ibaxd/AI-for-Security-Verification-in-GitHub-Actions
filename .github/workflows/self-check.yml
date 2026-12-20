@@ -14,6 +14,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .
       - run: ghapolicy scan .github/workflows --format sarif -o self.sarif
-      - uses: github/codeql-action/upload-sarif@v4 
+      - uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: self.sarif
