@@ -1,4 +1,4 @@
-"""Capa de IA (ENTREGA FINAL): triage de hallazgos, análisis semántico de `run:`
-y explicaciones. Recibe y devuelve ghapolicy.models.Finding.
-Salida del LLM en JSON validado (pydantic). Tratar el workflow como dato NO confiable.
+"""AI layer (FINAL SUBMISSION): triage of findings, semantic analysis of `run:`
+and explanations. Receives and returns ghapolicy.models.Finding.
+LLM output as validated JSON (pydantic). Treat the workflow as UNTRUSTED data.
 """

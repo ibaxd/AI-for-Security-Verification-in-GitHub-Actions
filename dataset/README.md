@@ -1,12 +1,14 @@
-# Dataset de workflows
+# Workflow dataset
 
-- `workflows/vulnerable/`: workflows con al menos una violación de política.
-- `workflows/safe/`: workflows sin violaciones (necesarios para medir falsos positivos).
-- `labels.csv`: ground truth. Una fila por (archivo, regla, línea). Dos etiquetadores
-  independientes; calcular Cohen's kappa antes de resolver desacuerdos.
+- `workflows/vulnerable/`: workflows with at least one policy violation.
+- `workflows/safe/`: workflows without violations (needed to measure false positives).
+- `labels.csv`: ground truth. One row per (file, rule, line). Two independent
+  annotators; compute Cohen's kappa before resolving disagreements.
 
-## Criterios de etiquetado
-(Completar: qué cuenta como violación de cada política GHAxxx, casos límite, fuentes.)
+## Labeling criteria
 
-## Fuentes
-Repos públicos (muestreo con la API de GitHub), advisories, ejemplos de laboratorio.
+(To be completed: what counts as a violation of each GHAxxx policy, edge cases, sources.)
+
+## Sources
+
+Public repositories (sampled with the GitHub API), advisories, laboratory examples.

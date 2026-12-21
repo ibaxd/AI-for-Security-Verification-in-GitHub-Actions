@@ -12,4 +12,4 @@ class Rule(ABC):
 
     @abstractmethod
     def check(self, workflow: Workflow) -> list[Finding]:
-        """Devuelve los hallazgos de esta regla para un workflow."""
+        """Returns the findings of this rule for a workflow."""

@@ -1,16 +1,17 @@
-# Catálogo de políticas
+# Policy catalog
 
-| ID | Política | Severidad | Determinista / Semántica | Estado |
-|---|---|---|---|---|
-| GHA001 | Acciones fijadas a SHA de commit | Alta | Determinista | Implementada |
-| GHA002 | `permissions:` explícito y mínimo | Alta | Determinista | Implementada |
-| GHA003 | Inyección de scripts (`${{ github.event.* }}` en `run:`) | Crítica | Mixta | Pendiente |
-| GHA004 | `pull_request_target` con checkout del PR | Crítica | Mixta | Pendiente |
-| GHA005 | `secrets: inherit` innecesario | Media | Determinista | Pendiente |
-| GHA006 | Runners self-hosted en repos públicos | Media | Determinista | Pendiente |
+| ID     | Policy                                               | Severity | Deterministic / Semantic | Status      |
+| ------ | ---------------------------------------------------- | -------- | ------------------------ | ----------- |
+| GHA001 | Actions pinned to commit SHA                         | High     | Deterministic            | Implemented |
+| GHA002 | Explicit and minimal `permissions:`                  | High     | Deterministic            | Implemented |
+| GHA003 | Script injection (`${{ github.event.* }}` in `run:`) | Critical | Mixed                    | Pending     |
+| GHA004 | `pull_request_target` with PR checkout               | Critical | Mixed                    | Pending     |
+| GHA005 | Unnecessary `secrets: inherit`                       | Medium   | Deterministic            | Pending     |
+| GHA006 | Self-hosted runners in public repositories           | Medium   | Deterministic            | Pending     |
 
-## Plantilla por política
-- **Riesgo:** …
-- **Ejemplo vulnerable:** …
-- **Ejemplo corregido:** …
-- **Referencias:** …
+## Template per policy
+
+- **Risk:** …
+- **Vulnerable example:** …
+- **Fixed example:** …
+- **References:** …

@@ -12,15 +12,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ghapolicy")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    scan = sub.add_parser("scan", help="Analiza workflows de GitHub Actions")
-    scan.add_argument("path", help="Archivo o directorio con workflows")
+    scan = sub.add_parser("scan", help="Scan GitHub Actions workflows")
+    scan.add_argument("path", help="File or directory containing workflows")
     scan.add_argument("--format", choices=_FORMATS, default="console")
-    scan.add_argument("-o", "--output", help="Archivo de salida (por defecto stdout)")
-    scan.add_argument("--rules", help="IDs de reglas separados por coma (por defecto todas)")
+    scan.add_argument("-o", "--output", help="Output file (stdout by default)")
+    scan.add_argument("--rules", help="Comma-separated rule IDs (all by default)")
     scan.add_argument("--fail-on-findings", action="store_true",
-                      help="Código de salida 1 si hay hallazgos")
+                      help="Exit code 1 if there are findings")
 
-    sub.add_parser("rules", help="Lista las reglas disponibles")
+    sub.add_parser("rules", help="List the available rules")
 
     args = parser.parse_args(argv)
 

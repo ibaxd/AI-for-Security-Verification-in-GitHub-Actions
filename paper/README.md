@@ -1,2 +1,2 @@
-Aquí va el artículo (plantilla IEEE en LaTeX/Word, 8-12 páginas, citas IEEE).
-Las tablas y figuras deben generarse desde `evaluation/`.
+The article goes here (IEEE template in LaTeX/Word, 8-12 pages, IEEE citations).
+Tables and figures must be generated from `evaluation/`.

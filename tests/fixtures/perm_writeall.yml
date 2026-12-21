@@ -2,7 +2,7 @@ name: ci
 on: push
 permissions: write-all
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo hola
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo hello

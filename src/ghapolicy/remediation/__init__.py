@@ -1,1 +1,1 @@
-"""Generación y validación de parches (ENTREGA FINAL)."""
+"""Patch generation and validation (FINAL SUBMISSION)."""

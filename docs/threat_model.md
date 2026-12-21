@@ -1,12 +1,15 @@
-# Modelo de amenazas
+# Threat model
 
-## Atacantes considerados
-- Fork malicioso que abre un pull request.
-- Colaborador con cuenta comprometida.
-- Acción de terceros comprometida (supply chain).
+## Considered attackers
 
-## Activos
-`GITHUB_TOKEN`, secretos del repositorio, integridad de artefactos y releases.
+- Malicious fork that opens a pull request.
+- Contributor with a compromised account.
+- Compromised third-party action (supply chain).
 
-## Fuera de alcance
-(Completar.)
+## Assets
+
+`GITHUB_TOKEN`, repository secrets, integrity of artifacts and releases.
+
+## Out of scope
+
+(To be completed.)

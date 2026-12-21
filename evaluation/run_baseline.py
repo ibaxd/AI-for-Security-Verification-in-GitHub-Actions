@@ -1,7 +1,7 @@
-"""Ejecuta las configuraciones sobre dataset/ y calcula métricas.
+"""Runs the configurations on dataset/ and computes metrics.
 
-TODO: cargar dataset/labels.csv, ejecutar ghapolicy.engine.scan(dataset/workflows)
-y comparar con zizmor/actionlint (ghapolicy.baselines).
+TODO: load dataset/labels.csv, run ghapolicy.engine.scan(dataset/workflows)
+and compare with zizmor/actionlint (ghapolicy.baselines).
 """
 from pathlib import Path
 
@@ -11,4 +11,4 @@ DATASET = Path(__file__).resolve().parent.parent / "dataset" / "workflows"
 
 if __name__ == "__main__":
     findings = engine.scan(DATASET)
-    print(f"{len(findings)} hallazgos sobre el dataset (cálculo de métricas pendiente).")
+    print(f"{len(findings)} findings on the dataset (metrics computation pending).")

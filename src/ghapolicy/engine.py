@@ -21,7 +21,7 @@ def scan(path: str | Path, enabled: set[str] | None = None) -> list[Finding]:
         try:
             wf = load_workflow(f)
         except (YAMLError, OSError, UnicodeDecodeError) as exc:
-            print(f"[warn] no se pudo parsear {f}: {exc}")
+            print(f"[warn] could not parse {f}: {exc}")
             continue
         for rule in rules:
             findings.extend(rule.check(wf))

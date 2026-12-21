@@ -25,7 +25,7 @@ def test_multiline_block_gives_exact_line():
     findings = check("inject_multiline.yml")
     assert len(findings) == 1
     assert findings[0].location.line == 10
-    assert findings[0].severity == Severity.CRITICAL  # issue_comment (trigger como string)
+    assert findings[0].severity == Severity.CRITICAL  # issue_comment (trigger as a string)
 
 
 def test_github_script_injection():

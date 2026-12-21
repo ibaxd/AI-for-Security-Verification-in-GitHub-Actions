@@ -8,14 +8,14 @@ from ghapolicy.parser.workflow import _line_of_key
 from .base import Rule
 from .registry import register
 
-# Expresión de GitHub Actions: ${{ ... }}
+# GitHub Actions expression: ${{ ... }}
 _EXPR = re.compile(r"\$\{\{(.*?)\}\}", re.DOTALL)
 
-# Índices o comodines: commits[0], commits.*
+# Indexes or wildcards: commits[0], commits.*
 _IDX = r"(?:\.\*|\[[^\]]*\])"
 
-# Contextos que un atacante puede controlar (título de issue, rama, mensaje de commit...).
-# Basado en la guía "Security hardening for GitHub Actions".
+# Contexts that an attacker can control (issue title, branch, commit message...).
+# Based on the "Security hardening for GitHub Actions" guide.
 _UNTRUSTED = [
     re.compile(r"(?<![\w.])" + p + r"(?![\w])")
     for p in (
@@ -36,7 +36,7 @@ _UNTRUSTED = [
     )
 ]
 
-# Triggers que ejecutan con secretos / token con escritura y los dispara un tercero.
+# Triggers that run with secrets / a write token and can be fired by a third party.
 _PRIVILEGED = {
     "pull_request_target", "issue_comment", "issues",
     "workflow_run", "discussion", "discussion_comment",
@@ -44,7 +44,7 @@ _PRIVILEGED = {
 
 
 def is_untrusted(expr: str) -> bool:
-    """True si la expresión referencia un contexto controlable por un atacante."""
+    """True if the expression references a context controllable by an attacker."""
     norm = re.sub(r"\s+", "", expr)
     return any(p.search(norm) for p in _UNTRUSTED)
 
@@ -66,7 +66,7 @@ class ScriptInjection(Rule):
     title = "Possible script injection via an untrusted context"
     severity = Severity.HIGH
     description = (
-        "Do not interpolate ${{ ... }} with data controllable by an attacker within 'run:'"
+        "Do not interpolate ${{ ... }} with data controllable by an attacker within 'run:' "
         "or 'actions/github-script'. Pass the value via an environment variable."
     )
 
@@ -88,14 +88,14 @@ class ScriptInjection(Rule):
         return findings
 
     def _scan(self, wf, job_id, text, key_line, key, severity, privileged):
-        # ¿Cómo está escrito el valor? Para calcular la línea exacta de cada expresión.
+        # How is the value written? Needed to compute the exact line of each expression.
         first = wf.lines[key_line - 1] if 1 <= key_line <= len(wf.lines) else ""
         rest = first.split(f"{key}:", 1)[1].strip() if f"{key}:" in first else ""
-        if rest[:1] == "|":      # bloque literal: el texto empieza en la línea siguiente
+        if rest[:1] == "|":      # literal block: the text starts on the next line
             base = key_line + 1
-        elif rest[:1] == ">":    # bloque plegado: se pierden los saltos de línea
+        elif rest[:1] == ">":    # folded block: line breaks are lost
             base = None
-        else:                    # valor en la misma línea
+        else:                    # value on the same line
             base = key_line
 
         out = []

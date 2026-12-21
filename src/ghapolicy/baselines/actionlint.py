@@ -1,10 +1,10 @@
-"""Wrapper de actionlint (https://github.com/rhysd/actionlint).
+"""actionlint wrapper (https://github.com/rhysd/actionlint).
 
-TODO (entrega intermedia): ejecutar `actionlint -format '{{json .}}' <path>` y
-convertir la salida a ghapolicy.models.Finding con source="actionlint".
+TODO (intermediate submission): run `actionlint -format '{{json .}}' <path>` and
+convert the output to ghapolicy.models.Finding with source="actionlint".
 """
 from ghapolicy.models import Finding
 
 
 def run(path: str) -> list[Finding]:
-    raise NotImplementedError("Pendiente de implementar")
+    raise NotImplementedError("Not implemented yet")

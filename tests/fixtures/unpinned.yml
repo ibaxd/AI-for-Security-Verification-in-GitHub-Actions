@@ -1,9 +1,9 @@
 name: ci
 on: push
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./local-action
-      - run: echo hola
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: ./local-action
+            - run: echo hello

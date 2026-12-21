@@ -1,4 +1,4 @@
-"""Métricas de evaluación a partir de etiquetas (ground truth) y hallazgos."""
+"""Evaluation metrics computed from labels (ground truth) and findings."""
 
 
 def precision_recall_f1(tp: int, fp: int, fn: int) -> tuple[float, float, float]:
@@ -9,6 +9,6 @@ def precision_recall_f1(tp: int, fp: int, fn: int) -> tuple[float, float, float]
 
 
 def confusion(truth: set, predicted: set) -> tuple[int, int, int]:
-    """truth/predicted: conjuntos de tuplas (archivo, regla, línea)."""
+    """truth/predicted: sets of tuples (file, rule, line)."""
     tp = len(truth & predicted)
     return tp, len(predicted - truth), len(truth - predicted)

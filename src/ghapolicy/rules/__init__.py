@@ -1,4 +1,4 @@
-# Importar las reglas para que se registren.
+# Import the rules so that they register themselves.
 from . import permissions, pinned_actions, script_injection  # noqa: F401
 from .registry import all_rules, register
 

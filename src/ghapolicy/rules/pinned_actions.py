@@ -1,4 +1,4 @@
-"""GHA001: acciones de terceros sin fijar a un SHA de commit."""
+"""GHA001: third-party actions not pinned to a commit SHA."""
 import re
 
 from ghapolicy.models import Finding, Location, Severity
@@ -12,7 +12,7 @@ _SHA = re.compile(r"^[0-9a-f]{40}$")
 
 def _is_unpinned(uses: str) -> bool:
     if uses.startswith(("./", "docker://")):
-        return False  # acción local o imagen docker (se trata en otra regla)
+        return False  # local action or docker image (handled by another rule)
     if "@" not in uses:
         return True
     ref = uses.rsplit("@", 1)[1]
@@ -22,9 +22,9 @@ def _is_unpinned(uses: str) -> bool:
 @register
 class PinnedActions(Rule):
     id = "GHA001"
-    title = "Acción sin fijar a SHA de commit"
+    title = "Action not pinned to a commit SHA"
     severity = Severity.HIGH
-    description = "Las referencias por tag o rama pueden cambiar; fijar a un SHA completo."
+    description = "References by tag or branch can change; pin to a full SHA."
 
     def check(self, workflow: Workflow) -> list[Finding]:
         findings: list[Finding] = []
@@ -41,7 +41,7 @@ class PinnedActions(Rule):
                     Finding(
                         rule_id=self.id,
                         title=self.title,
-                        message=f"'{uses}' no está fijada a un SHA de commit de 40 caracteres.",
+                        message=f"'{uses}' is not pinned to a 40-character commit SHA.",
                         severity=self.severity,
                         location=Location(workflow.path, line),
                         snippet=workflow.snippet(line),
