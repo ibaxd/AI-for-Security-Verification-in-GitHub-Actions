@@ -1,0 +1,7 @@
+name: info
+on: pull_request
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.sha }} ${{ github.event.pull_request.number }}"
