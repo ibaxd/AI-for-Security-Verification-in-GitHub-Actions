@@ -48,18 +48,6 @@ def is_untrusted(expr: str) -> bool:
     norm = re.sub(r"\s+", "", expr)
     return any(p.search(norm) for p in _UNTRUSTED)
 
-
-def _triggers(data) -> set[str]:
-    on = data.get("on", data.get(True))
-    if isinstance(on, str):
-        return {on}
-    if isinstance(on, dict):
-        return {str(k) for k in on}
-    if isinstance(on, list):
-        return {str(x) for x in on}
-    return set()
-
-
 @register
 class ScriptInjection(Rule):
     id = "GHA003"
@@ -71,7 +59,7 @@ class ScriptInjection(Rule):
     )
 
     def check(self, workflow: Workflow) -> list[Finding]:
-        privileged = bool(_triggers(workflow.data) & _PRIVILEGED)
+        privileged = bool(workflow.triggers() & _PRIVILEGED)
         severity = Severity.CRITICAL if privileged else Severity.HIGH
         findings: list[Finding] = []
         for job in workflow.jobs:

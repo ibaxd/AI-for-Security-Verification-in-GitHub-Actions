@@ -1,0 +1,14 @@
+name: fetch
+on:
+  pull_request_target:
+jobs:
+  grab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: src
+          path: .

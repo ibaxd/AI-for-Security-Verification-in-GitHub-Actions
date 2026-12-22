@@ -45,6 +45,17 @@ class Workflow:
             return self.lines[line - 1].rstrip()
         return ""
 
+    def triggers(self) -> set[str]:
+        """Event names under 'on:' (string, list or mapping form)."""
+        on = self.data.get("on", self.data.get(True))
+        if isinstance(on, str):
+            return {on}
+        if isinstance(on, dict):
+            return {str(k) for k in on}
+        if isinstance(on, list):
+            return {str(x) for x in on}
+        return set()
+
 
 def load_workflow(path: str | Path) -> Workflow:
     path = Path(path)

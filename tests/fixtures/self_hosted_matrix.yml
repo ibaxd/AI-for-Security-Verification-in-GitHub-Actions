@@ -1,0 +1,10 @@
+name: matrix
+on: push
+jobs:
+  build:
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, self-hosted]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - run: make

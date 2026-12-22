@@ -1,0 +1,9 @@
+name: group
+on: pull_request
+jobs:
+  build:
+    runs-on:
+      group: ci
+      labels: [self-hosted, gpu]
+    steps:
+      - run: make
