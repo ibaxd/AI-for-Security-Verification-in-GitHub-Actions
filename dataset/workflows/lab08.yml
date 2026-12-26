@@ -1,0 +1,11 @@
+name: ci
+on: issues
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@0000000000000000000000000000000000000000
+        with:
+          script: console.log(`${{ github.event.issue.body }}`)

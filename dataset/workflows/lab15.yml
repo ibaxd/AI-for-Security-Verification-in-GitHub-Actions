@@ -1,0 +1,9 @@
+name: deploy
+on: push
+permissions:
+  contents: read
+jobs:
+  deploy:
+    uses: ./.github/workflows/reusable.yml
+    secrets:
+      token: ${{ secrets.DEPLOY_TOKEN }}

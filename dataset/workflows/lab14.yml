@@ -1,0 +1,8 @@
+name: lint
+on: push
+permissions:
+  contents: read
+jobs:
+  lint:
+    uses: ./.github/workflows/reusable.yml
+    secrets: inherit

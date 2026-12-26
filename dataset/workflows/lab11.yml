@@ -1,0 +1,12 @@
+name: ci
+on: pull_request_target
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          ref: refs/pull/${{ github.event.number }}/merge
+      - run: make
