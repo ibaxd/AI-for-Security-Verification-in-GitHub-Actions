@@ -1,4 +1,4 @@
-"""GHA003: Script injection via an untrusted context in 'run:' or github-script."""
+"""GHA003: script injection from untrusted context in `run:` or github-script."""
 import re
 
 from ghapolicy.models import Finding, Location, Severity
@@ -11,11 +11,11 @@ from .registry import register
 # GitHub Actions expression: ${{ ... }}
 _EXPR = re.compile(r"\$\{\{(.*?)\}\}", re.DOTALL)
 
-# Indexes or wildcards: commits[0], commits.*
+# Array index or wildcard: commits[0], commits.*
 _IDX = r"(?:\.\*|\[[^\]]*\])"
 
-# Contexts that an attacker can control (issue title, branch, commit message...).
-# Based on the "Security hardening for GitHub Actions" guide.
+# Contexts an attacker can control (issue title, branch name, commit message...).
+# Based on GitHub's "Security hardening for GitHub Actions" guide.
 _UNTRUSTED = [
     re.compile(r"(?<![\w.])" + p + r"(?![\w])")
     for p in (
@@ -44,18 +44,32 @@ _PRIVILEGED = {
 
 
 def is_untrusted(expr: str) -> bool:
-    """True if the expression references a context controllable by an attacker."""
+    """True if the expression references an attacker-controllable context."""
     norm = re.sub(r"\s+", "", expr)
     return any(p.search(norm) for p in _UNTRUSTED)
+
+
+# Workflow inputs (`workflow_dispatch` / `workflow_call`) are set by whoever triggers the
+# workflow: write access for a manual run, or the caller for a reusable workflow. The risk is
+# lower than with attacker-controlled event data, but interpolating them into a script is
+# still unsafe, so they are reported with a lower severity.
+_INPUT = re.compile(r"(?<![\w.])(?:github\.event\.)?inputs(?:\.[\w-]+|\[)")
+
+
+def is_input(expr: str) -> bool:
+    """True if the expression references a workflow input (`inputs.*`, `github.event.inputs.*`)."""
+    return bool(_INPUT.search(re.sub(r"\s+", "", expr)))
+
 
 @register
 class ScriptInjection(Rule):
     id = "GHA003"
-    title = "Possible script injection via an untrusted context"
+    title = "Possible script injection from untrusted context"
     severity = Severity.HIGH
     description = (
-        "Do not interpolate ${{ ... }} with data controllable by an attacker within 'run:' "
-        "or 'actions/github-script'. Pass the value via an environment variable."
+        "Do not interpolate attacker-controllable ${{ ... }} values (or workflow inputs, with "
+        "lower severity) into 'run:' or 'actions/github-script'. Pass the value through an "
+        "environment variable instead."
     )
 
     def check(self, workflow: Workflow) -> list[Finding]:
@@ -79,9 +93,9 @@ class ScriptInjection(Rule):
         # How is the value written? Needed to compute the exact line of each expression.
         first = wf.lines[key_line - 1] if 1 <= key_line <= len(wf.lines) else ""
         rest = first.split(f"{key}:", 1)[1].strip() if f"{key}:" in first else ""
-        if rest[:1] == "|":      # literal block: the text starts on the next line
+        if rest[:1] == "|":      # literal block: text starts on the next line
             base = key_line + 1
-        elif rest[:1] == ">":    # folded block: line breaks are lost
+        elif rest[:1] == ">":    # folded block: newlines are lost, report the key line
             base = None
         else:                    # value on the same line
             base = key_line
@@ -89,19 +103,26 @@ class ScriptInjection(Rule):
         out = []
         for m in _EXPR.finditer(text):
             expr = m.group(1).strip()
-            if not is_untrusted(expr):
+            if is_untrusted(expr):
+                context_type, level = "untrusted", severity
+                reason = "an attacker can inject commands"
+            elif is_input(expr):
+                context_type, level = "input", Severity.MEDIUM
+                reason = ("workflow inputs are set by whoever triggers the workflow, so the risk "
+                          "is lower, but it is still unsafe")
+            else:
                 continue
             line = key_line if base is None else base + text[: m.start()].count("\n")
             sink = "'run:'" if key == "run" else "'actions/github-script'"
             out.append(Finding(
                 rule_id=self.id,
                 title=self.title,
-                message=(f"The expression '${{{{ {expr} }}}}' is interpolated directly into {sink}; "
-                         "an attacker could inject commands. Pass it via 'env:'."),
-                severity=severity,
+                message=(f"Expression '${{{{ {expr} }}}}' is interpolated directly into {sink}; "
+                         f"{reason}. Pass it through 'env:' instead."),
+                severity=level,
                 location=Location(wf.path, line),
                 snippet=wf.snippet(line),
-                metadata={"context": expr, "job": job_id, "sink": key,
-                          "privileged_trigger": privileged},
+                metadata={"context": expr, "context_type": context_type, "job": job_id,
+                          "sink": key, "privileged_trigger": privileged},
             ))
         return out

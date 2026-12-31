@@ -1,0 +1,7 @@
+name: dynamic
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - run: make

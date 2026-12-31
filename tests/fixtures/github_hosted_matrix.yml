@@ -1,0 +1,13 @@
+name: matrix
+on: pull_request
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+        include:
+          - os: ubuntu-24.04-arm
+          - os: windows-2022
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: make test

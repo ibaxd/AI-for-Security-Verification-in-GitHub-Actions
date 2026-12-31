@@ -1,0 +1,13 @@
+name: tag
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        required: true
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TARGET: ${{ inputs.target }}
+        run: git tag -f "$TARGET"

@@ -1,0 +1,10 @@
+name: bench
+on:
+  push:
+  pull_request:
+jobs:
+  bench:
+    if: github.repository == 'org/repo'
+    runs-on: codspeed-macro-x64-ryzen-9950x-ubuntu-24-04
+    steps:
+      - run: make bench

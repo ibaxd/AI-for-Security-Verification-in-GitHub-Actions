@@ -1,0 +1,7 @@
+name: arc
+on: push
+jobs:
+  build:
+    runs-on: [arc-runner-set, gpu]
+    steps:
+      - run: make

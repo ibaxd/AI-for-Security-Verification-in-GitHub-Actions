@@ -42,3 +42,33 @@ def test_runner_group_with_self_hosted_label():
 
 def test_github_hosted_is_ok():
     assert check("github_hosted.yml") == []
+
+
+def test_custom_runner_label_is_reported_as_medium():
+    findings = check("self_hosted_custom_if.yml")  # the fastapi-style case
+    assert len(findings) == 1
+    assert findings[0].location.line == 8
+    assert findings[0].severity == Severity.MEDIUM  # capped, even with pull_request
+    assert findings[0].metadata["label_type"] == "custom"
+    assert findings[0].metadata["labels"] == ["codspeed-macro-x64-ryzen-9950x-ubuntu-24-04"]
+    assert findings[0].metadata["third_party_triggers"] == ["pull_request"]
+
+
+def test_custom_labels_in_a_list_are_all_listed():
+    findings = check("custom_runner_list.yml")
+    assert len(findings) == 1
+    assert findings[0].metadata["labels"] == ["arc-runner-set", "gpu"]
+
+
+def test_self_hosted_label_wins_over_its_companion_labels():
+    findings = check("self_hosted_list.yml")  # [self-hosted, linux, x64]
+    assert findings[0].metadata["label_type"] == "self-hosted"
+    assert findings[0].metadata["labels"] == ["self-hosted"]
+
+
+def test_github_hosted_labels_in_a_matrix_are_ok():
+    assert check("github_hosted_matrix.yml") == []
+
+
+def test_unresolved_expression_is_not_guessed():
+    assert check("runner_expression.yml") == []
