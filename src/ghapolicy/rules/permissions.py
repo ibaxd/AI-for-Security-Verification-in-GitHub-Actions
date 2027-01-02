@@ -37,7 +37,7 @@ class TokenPermissions(Rule):
             line = _line_of_key(workflow.data, "permissions")
             findings.append(self._finding(
                 workflow, line,
-                "El workflow concede 'write-all' al GITHUB_TOKEN.", Severity.HIGH))
+                "The workflow grants 'write-all' to the GITHUB_TOKEN.", Severity.HIGH))
             
         for job in workflow.jobs:
             if "permissions" in job.data:
@@ -45,11 +45,11 @@ class TokenPermissions(Rule):
                     line = _line_of_key(job.data, "permissions")
                     findings.append(self._finding(
                         workflow, line,
-                        f"El job '{job.id}' concede 'write-all' al GITHUB_TOKEN.",
+                        f"Job '{job.id}' grants 'write-all'to the GITHUB_TOKEN.",
                         Severity.HIGH))
             elif not top_defined:
                 findings.append(self._finding(
                     workflow, job.line,
-                    f"El job '{job.id}' no declara 'permissions:' (ni hay uno a nivel de workflow).",
+                    f"Job '{job.id}' does not declare 'permissions:' (and there is none at workflow level).",
                     Severity.MEDIUM))
         return findings

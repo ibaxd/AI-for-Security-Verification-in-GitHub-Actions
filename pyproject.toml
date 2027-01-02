@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ghapolicy"
 version = "0.1.0"
-description = "Herramienta híbrida (reglas + IA) para verificar políticas de seguridad en GitHub Actions"
+description = "Hybrid tool (rules + AI) for verifying security policies in Github Actions"
 requires-python = ">=3.10"
 dependencies = ["ruamel.yaml>=0.18"]
 

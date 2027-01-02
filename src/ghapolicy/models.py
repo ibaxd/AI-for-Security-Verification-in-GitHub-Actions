@@ -18,7 +18,7 @@ class Location:
 
 @dataclass
 class Finding:
-    rule_id: str                 # p. ex. "GHA001"
+    rule_id: str                 # e.g. "GHA001"
     title: str
     message: str
     severity: Severity

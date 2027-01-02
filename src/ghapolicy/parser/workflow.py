@@ -29,7 +29,7 @@ class Job:
     line: int
     data: dict
     steps: list[Step] = field(default_factory=list)
-    uses: str | None = None          # reusable workflow a nivel de job
+    uses: str | None = None          # job-level reusable workflow
     uses_line: int | None = None
 
 
